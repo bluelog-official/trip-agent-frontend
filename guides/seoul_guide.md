@@ -7,6 +7,8 @@ image_url: "https://images.pexels.com/photos/39414394/pexels-photo-39414394.jpeg
 duration: "4 Days"
 duration_key: "four"
 title_form: "walkers"
+hot_country: "Korea"
+k_themes: "K-Food"
 hashtags: "#Culture #HiddenGems #SoloTravel #Photography"
 ---
 

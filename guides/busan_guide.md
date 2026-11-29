@@ -7,6 +7,8 @@ image_url: "https://images.pexels.com/photos/11932029/pexels-photo-11932029.jpeg
 duration: "3 Days"
 duration_key: "three"
 title_form: "inside"
+hot_country: "Korea"
+k_themes: "K-Food"
 hashtags: "#CityBreak #Culture #HiddenGems #SoloTravel"
 ---
 

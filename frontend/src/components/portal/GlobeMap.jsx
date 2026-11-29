@@ -17,7 +17,6 @@ export default function GlobeMap({ onOpenCity, hotCountry = false, kTheme = "all
   const [period, setPeriod] = useState("all");
   const [cities, setCities] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [activeSlug, setActiveSlug] = useState("");
 
   useEffect(() => {
@@ -27,14 +26,9 @@ export default function GlobeMap({ onOpenCity, hotCountry = false, kTheme = "all
       .then((payload) => {
         if (cancelled) return;
         setCities(payload.cities);
-        setError("");
       })
       .catch((err) => {
         console.error("지도 도시 로드 실패:", err);
-        if (!cancelled) {
-          setCities([]);
-          setError("failed");
-        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -106,8 +100,7 @@ export default function GlobeMap({ onOpenCity, hotCountry = false, kTheme = "all
             <h3>{t("globe.rankTitle")}</h3>
             <p>{t("globe.rankHint")}</p>
             {loading && cities.length === 0 ? <p className="globe-note">{t("globe.loading")}</p> : null}
-            {error ? <p className="globe-note">{t("globe.error")}</p> : null}
-            {!loading && !error && topCities.length === 0 ? (
+            {!loading && topCities.length === 0 ? (
               <p className="globe-note">{t("globe.emptyPeriod")}</p>
             ) : null}
             {topCities.length > 0 ? (
@@ -151,9 +144,8 @@ export default function GlobeMap({ onOpenCity, hotCountry = false, kTheme = "all
         </div>
         <div className="globe-stage" aria-busy={loading}>
           <FlatWorldMap cities={markers} onOpenCity={openCity} />
-          {loading && cities.length === 0 ? <p className="globe-note">{t("globe.loading")}</p> : null}
-          {error ? <p className="globe-note">{t("globe.error")}</p> : null}
-          {!loading && !error && cities.length === 0 ? (
+            {loading && cities.length === 0 ? <p className="globe-note">{t("globe.loading")}</p> : null}
+            {!loading && cities.length === 0 ? (
             <p className="globe-note">{t("globe.emptyPeriod")}</p>
           ) : null}
           <ul className="globe-legend">
