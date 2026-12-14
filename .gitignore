@@ -4,3 +4,12 @@
 !frontend/.env.production
 output/visitor_stats.db
 output/visitor_stats.db-*
+
+# Local environments, dependencies, databases, and AI agent ignores
+venv/
+node_modules/
+frontend/node_modules/
+output/*.db
+output/*.db-*
+.clineignore
+frontend/.clineignore
