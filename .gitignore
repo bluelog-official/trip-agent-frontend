@@ -13,3 +13,4 @@ output/*.db
 output/*.db-*
 .clineignore
 frontend/.clineignore
+guides/archived_date_derived/
